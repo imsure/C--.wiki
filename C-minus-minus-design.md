@@ -15,4 +15,5 @@ In general, the **logical** layout of a C-- stack frame is set up by TAC generat
 
 ## An Logical C-- Stack Frame
 This is how it looks like.
-![C-- logical stack frame](https://github.com/imsure/C--/blob/master/imgs/stack-frame-logcial-layout.svg)
+
+![C-- logical stack frame](https://raw.githubusercontent.com/imsure/C--/master/imgs/stack-frame-logcial-layout.svg)
