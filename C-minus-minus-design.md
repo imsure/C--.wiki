@@ -16,3 +16,8 @@ In general, the **logical** layout of a C-- stack frame is set up by TAC generat
 ## An Logical C-- Stack Frame
 This is how it looks like.
 ![C-- logical stack frame](https://github.com/imsure/C--/blob/master/imgs/stack-frame-logcial-layout.png)
+
+## C-- Function Calling Convention
+- Caller responsible for pushing and popping stack space for callee's parameters (why?);
+- Callee responsible for only pushing and popping space for its own locals and temps.
+- a parameter is either passed by the copy of the value of the parameter specified or by the reference to the value specified by the parameter (this can only be an array).
