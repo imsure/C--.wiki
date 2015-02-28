@@ -13,4 +13,6 @@ In general, the **logical** layout of a C-- stack frame is set up by TAC generat
 - based on the **logical** layout;
 - includes $fp, $sp, caller saved registers, etc.
 
-## A Logical C-- Stack Frame
+## An Logical C-- Stack Frame
+This is how it looks like.
+![C-- logical stack frame](https://github.com/imsure/C--/blob/master/imgs/stack-frame-logcial-layout.svg)
