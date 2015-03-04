@@ -26,7 +26,7 @@ Information about formal parameters is also in local symbol table, but since it 
 No need to assign space for global variables during TAC generation since they can be accessed directly via variable names.
 
 ## How to handle string constant?
-Create tmp variable in the global symbol table for string constant.
+Create tmp variable in the global symbol table for string constant. Since string constant will eventually be in the .data section in the MPIS assembly, thus the name of tmp variable will be the label for the string, and the string itself will also be stored in the symbol table.
 
 ## Types of tmp variables
 - ```t_Tmp_Var```: regular tmp variables holding intermediate values. stored in local symbol table;
