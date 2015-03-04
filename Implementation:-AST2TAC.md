@@ -32,3 +32,5 @@ Create tmp variable in the global symbol table for string constant.
 - ```t_Tmp_Var```: regular tmp variables holding intermediate values. stored in local symbol table;
 - ```t_Tmp_Addr```: tmp variables holding an array address. stored in local symbol table;
 - ```t_Tmp_Strcon```: tmp variables holding the address to a string constant. stored in global symbol table. string constant will appear in the data section in the MPIS assembly.
+
+Note that tmp reuse only applies to ```t_Tmp_Var```.
