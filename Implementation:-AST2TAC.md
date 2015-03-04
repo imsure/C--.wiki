@@ -1,6 +1,6 @@
 The implementation details for constructing _Three Address Code_ from _Abstract Syntax Tree_.
 
-## Algorithm for reusing temp varibables
+## Algorithm for reusing temp variables
 
 1. Keep a global counter ```tmp_counter```, initialized to 0.
 2. In the ```newtmp()``` function, first look up the local symbol table to see if tmp variable ```$(tmp_counter)``` already exists, if so, return ```$(tmp_counter)```, otherwise, create a tmp variable ```$(tmp_counter)```, then increment ```tmp_counter``` by one. 
@@ -9,6 +9,8 @@ The implementation details for constructing _Three Address Code_ from _Abstract 
 So the value of ```tmp_counter``` always indicates the next available tmp variable to use. Either it has been created or not.
 
 _Question_: at the end of generating TAC for each function, would ```tmp_counter``` be 0? I think so, since tmp variables are going to assigned to some destination eventually. But we need to test to see if this is true.
+
+_Question_: what if a tmp variable is used to hold an array address? Can we reuse this variable? I think the answer is NO because during the MPIS assembly code generation, we need to distinguish from the tmp variables that hold an array address from those that hold intermediate values.
 
 ## How to assign stack space for each local and tmp variable?
 At the end of generating TAC for each function, simply scan the local symbol table, since local symbol table is maintained only for the current function that is under processing, after that, it will be cleaned up and for the use of the next function. When scanning the local symbol table, do ignore the formals(parameters passed to the function) since they will be placed above the stack frame pointer ($fp).
@@ -22,3 +24,11 @@ Information about formal parameters is also in local symbol table, but since it 
 
 ## Memory for global variables
 No need to assign space for global variables during TAC generation since they can be accessed directly via variable names.
+
+## How to handle string constant?
+Create tmp variable in the global symbol table for string constant.
+
+## Types of tmp variables
+- t_Tmp_Var: regular tmp variables holding intermediate values. stored in local symbol table;
+- t_Tmp_Addr: tmp variables holding an array address. stored in local symbol table;
+- t_Tmp_Strcon: tmp variables holding the address to a string constant. stored in global symbol table. string constant will appear in the data section in the MPIS assembly.
