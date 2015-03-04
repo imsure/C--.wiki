@@ -19,3 +19,6 @@ _Question_: do we need to align the space allocated for char or char array to 4-
 
 ## How to assign space for each formal parameter passed to a function?
 Information about formal parameters is also in local symbol table, but since it is a hash table, we don't know which one comes first, which one goes to the end. Fortunately, the global symbol table entry for the function has a linked list ```formals```. So we can use these two pieces to assign space for formals, which is also an offset to $fp, just this offset is positive since they will place in the higher address than $fp.
+
+## Memory for global variables
+No need to assign space for global variables during TAC generation since they can be accessed directly via variable names.
