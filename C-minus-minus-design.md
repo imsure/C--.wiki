@@ -1,3 +1,7 @@
+# Architecture
+
+```Front End``` generates abstract syntax tree (AST) for each function, then this AST is passed to ```TAC Generator``` to generate TAC for this function, then generated TAC is passed to ```MIPS Assembly Code Generator``` to generate MIPS assembly. 
+
 # Functions
 Use an explicit runtime stack.
 Each activation record (stack frame) needs to hold:
