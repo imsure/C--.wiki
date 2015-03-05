@@ -119,3 +119,24 @@ _L1:
 	n = _tvar1 
 	Return 
 ```
+Instructions under ```_L0``` changes the value of tmp variable ```_tvar0``` while ```_tvar0``` is stilling holding the value that is needed by ```if``` to evaluate its condition. Image this is a while or for loop where we need to jump back to evaluate the condition for many times, it would be a disaster!
+
+So, stick to the right order 1,2,3,4. we get the correct TAC:
+```
+main:
+	Enter main 
+	_tvar0 = 5 
+	n = _tvar0 
+	_tvar0 = 10 
+	if ( n > _tvar0 ) goto _L0
+	goto _L1
+_L0:
+	_tvar1 = 10 
+	_tvar1 = n - _tvar1
+	n = _tvar1 
+_L1:
+	_tvar1 = 2 
+	_tvar1 = n / _tvar1
+	n = _tvar1 
+	Return 
+``` 
