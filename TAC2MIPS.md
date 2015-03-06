@@ -13,3 +13,12 @@ Global identifiers and labels in the source program will be mapped to the same i
 Local variables will not be mapped to identifiers, but will be accessed via displacements off the frame pointer ($fp).
 
 For string constants, they should be accessed via labels in the global data section. Since in TAC generator, we have assigned each string constant to a global tmp variable (with type of t_Tmp_Str), we just need to put that label with its associated string constant to ```.data``` section. 
+
+### ```.text``` and ```.data``` sections
+They can be intermixed, as long as proper alignment is applied.
+
+### Size conversion
+Load a 1-byte char at address _addr_ into a 32-bit value (sign-extended) in register (no 8-bit register exists!) _reg_:
+```mips
+lb reg, addr
+```
