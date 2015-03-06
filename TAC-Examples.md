@@ -267,3 +267,44 @@ _L5:
 	Call print_string  1 
 	Return 
 ```
+
+## Simple loop - while
+```C
+int i;
+
+extern void print_int (int n);
+extern void print_string (char s[]);
+
+void main(void)
+{
+  i = 0;
+  while (i < 100) {
+    print_int(i);
+  print_string("\n");
+    i = i+i+1;
+  }
+}
+```
+```
+main:
+	Enter main 
+	_tvar0 = 0 
+	i = _tvar0 
+	goto _L1
+_L0:
+	Param i 
+	Call print_int  1 
+	_tstr0 = "\n"
+	Param _tstr0 
+	Call print_string  1 
+	_tvar1 = i + i
+	_tvar2 = 1 
+	_tvar1 = _tvar1 + _tvar2
+	i = _tvar1 
+_L1:
+	_tvar0 = 100 
+	if ( i < _tvar0 ) goto _L0
+	goto _L2
+_L2:
+	Return 
+```
