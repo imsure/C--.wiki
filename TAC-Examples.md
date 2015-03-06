@@ -542,6 +542,7 @@ void main(void)
   print_string("\n");
 }
 ```
+```
 side_effect:
 	Enter side_effect 
 	_tvar0 = 1 
