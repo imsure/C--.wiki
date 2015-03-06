@@ -29,3 +29,12 @@ sb reg, addr
 ```
 
 Note _addr_ does not need to be a 4-byte aligned address, but if we use ```lw``` or ```sw```, it must be!
+
+### Accessing memory
+
+#### Globals
+Access directly via names.
+
+#### Locals
+##### Formal parameters (arguments to be passed to callee)
+All parameters are passed on stack left to right (1st to N_th). The N_th parameter to a function can be accessed from within the called function as ```k($fp)``` where ```k=4n+4```. This is because in our stack, we put actual parameters at higher addresses thant $fp, so we use positive offsets from $fp. The reason for ```4n+4``` is that we need to skip saved old $fp and $ra values which are stored just above $fp.
