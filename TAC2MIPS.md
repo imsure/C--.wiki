@@ -5,3 +5,11 @@
 * Memory is byte addressable, with 32-bit addresses.
 * All instructions are 32-bit long, must be aligned.
 * $sp, $fp and $ra are used to manage activation records and function calls/returns. The results of integer-valued function are returned in $v0.
+
+## TAC2MIPS translation
+### Identifiers and labels
+Global identifiers and labels in the source program will be mapped to the same identifiers in assembly code. Namely they can be accessed directly via names.
+
+Local variables will not be mapped to identifiers, but will be accessed via displacements off the frame pointer ($fp).
+
+For string constants, they should be accessed via labels in the global data section. Since in TAC generator, we have assigned each string constant to a global tmp variable (with type of t_Tmp_Str), we just need to put that label with its associated string constant to ```.data``` section. 
