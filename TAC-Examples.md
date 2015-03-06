@@ -166,7 +166,7 @@ main:
 	_tvar0 = 0 
 	_tvar0 = _tvar0 * 1 
 	_taddr11 = y + _tvar0
-	_tvar0 = *_taddr10(int) +*_taddr10(int) 
+	_tvar0 = *_taddr10(int) + *_taddr10(int) 
 	u = _tvar0 
 	_tvar0 = 1 
 	_tvar0 = _tvar0 * 4 
@@ -178,7 +178,7 @@ main:
 	_tvar0 = 3 
 	_tvar0 = _tvar0 * 4 
 	_taddr14 = x + _tvar0
-	_tvar0 = *_taddr13(char) **_taddr13(char) 
+	_tvar0 = *_taddr13(char) * *_taddr13(char) 
 	u = _tvar0 
 	_tvar0 = 2 
 	_tvar0 = _tvar0 * 4 
@@ -190,12 +190,80 @@ main:
 	_tvar0 = 0 
 	_tvar0 = _tvar0 * 4 
 	_taddr17 = x + _tvar0
-	_tvar0 = *_taddr16(char) -*_taddr16(char) 
+	_tvar0 = *_taddr16(char) - *_taddr16(char) 
 	u = _tvar0 
 	Param u 
 	Call print_int  1 
 	_tstr0 = "\n"
 	Param _tstr0 
+	Call print_string  1 
+	Return 
+```
+
+## Simple if condition
+```C
+extern void print_int (int n);
+extern void print_string (char s[]);
+
+void main(void)
+{
+  int x, y, res1, res2;
+
+  if (1 > 0)
+    res1 = 1111;
+  else
+    res1 = 2222;
+  x = 1;
+  y = -1;
+  if (x > y)
+    res2 = 3333;
+  else
+    res2 = 4444;
+  print_int(res1);
+  print_string("\n");
+  print_int(res2);
+  print_string("\n");
+}
+```
+```
+main:
+	Enter main 
+	_tvar0 = 1 
+	_tvar1 = 0 
+	if ( _tvar0 > _tvar1 ) goto _L0
+	goto _L1
+_L0:
+	_tvar2 = 1111 
+	res1 = _tvar2 
+	goto _L2
+_L1:
+	_tvar2 = 2222 
+	res1 = _tvar2 
+_L2:
+	_tvar2 = 1 
+	x = _tvar2 
+	_tvar2 = 1 
+	_tvar3 = -_tvar2 
+	y = _tvar3 
+	if ( x > y ) goto _L3
+	goto _L4
+_L3:
+	_tvar2 = 3333 
+	res2 = _tvar2 
+	goto _L5
+_L4:
+	_tvar2 = 4444 
+	res2 = _tvar2 
+_L5:
+	Param res1 
+	Call print_int  1 
+	_tstr0 = "\n"
+	Param _tstr0 
+	Call print_string  1 
+	Param res2 
+	Call print_int  1 
+	_tstr1 = "\n"
+	Param _tstr1 
 	Call print_string  1 
 	Return 
 ```
