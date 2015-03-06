@@ -19,6 +19,13 @@ They can be intermixed, as long as proper alignment is applied.
 
 ### Size conversion
 Load a 1-byte char at address _addr_ into a 32-bit value (sign-extended) in register (no 8-bit register exists!) _reg_:
-```asm
+```mips
 lb reg, addr
 ```
+
+Store a 32-bit value in register _reg_ into a 1-byte char variable at address _addr_:
+```mips
+sb reg, addr
+```
+
+Note _addr_ does not need to be a 4-byte aligned address, but if we use ```lw``` or ```sw```, it must be!
