@@ -7,3 +7,7 @@ Calling a function pushes a new activation record (create a new stack frame) ont
 Returning from a function pops the current activation record (delete a stack frame) from the stack.
 
 _Note_ that **coroutinues** (like python generator) cannot be implemented purely by a runtime stack!
+
+## Formal parameter/Actual parameter
+_Formal parameter_: the identifier used in a function to stand for the value that is passed into the method by a caller.
+_Actual parameter_: the actual value that is passed into the method by a caller.
