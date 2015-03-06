@@ -6,6 +6,9 @@
 * All instructions are 32-bit long, must be aligned.
 * $sp, $fp and $ra are used to manage activation records and function calls/returns. The results of integer-valued function are returned in $v0.
 
+## Stack layout
+To be filled soon.
+
 ## TAC2MIPS translation
 ### Identifiers and labels
 Global identifiers and labels in the source program will be mapped to the same identifiers in assembly code. Namely they can be accessed directly via names.
@@ -37,4 +40,11 @@ Access directly via names.
 
 #### Locals
 ##### Formal parameters (arguments to be passed to callee)
-All parameters are passed on stack left to right (1st to N_th). The N_th parameter to a function can be accessed from within the called function as ```k($fp)``` where ```k=4n+4```. This is because in our stack, we put actual parameters at higher addresses thant $fp, so we use positive offsets from $fp. The reason for ```4n+4``` is that we need to skip saved old $fp and $ra values which are stored just above $fp.
+All parameters are passed on stack left to right (1st to N_th). The N_th parameter to a function can be accessed from within the called function as ```k($fp)``` where ```k=4n+4```. This is because in our stack, we put actual parameters at higher addresses thant $fp, so we use positive offsets from $fp. The reason for ```4n+4``` is that we need to skip saved old $fp and $ra values which are stored just above $fp. 
+
+Note that even char variable is passed as an integer value, we need to necessary int->char conversion.
+
+##### local/tmp variables
+To access a local variable at displacement _k_ from $fp, we use ```-k($fp)``` since it is at lower address than $fp, so we use negative offset.
+
+Question: 
