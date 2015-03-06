@@ -396,3 +396,54 @@ _L7:
 _L8:
 	Return 
 ```
+
+## Simple function call
+```C
+int id(int x)
+{
+  return x;
+}
+
+extern void print_int (int n);
+extern void print_string (char s[]);
+
+void main(void)
+{
+  int n, f;
+
+  f = 1;
+  for (n = 7; n > 0; n = n-1)
+    f = id(n)*f;
+  print_int(f);
+  print_string("\n");
+}
+```
+```
+main:
+	Enter main 
+	_tvar0 = 1 
+	f = _tvar0 
+	_tvar0 = 7 
+	n = _tvar0 
+	goto _L1
+_L0:
+	Param n 
+	Call id  1 
+	Retrieve _tvar1 
+	_tvar1 = _tvar1 * f
+	f = _tvar1 
+	_tvar1 = 1 
+	_tvar1 = n - _tvar1
+	n = _tvar1 
+_L1:
+	_tvar0 = 0 
+	if ( n > _tvar0 ) goto _L0
+	goto _L2
+_L2:
+	Param f 
+	Call print_int  1 
+	_tstr0 = "\n"
+	Param _tstr0 
+	Call print_string  1 
+	Return 
+```
