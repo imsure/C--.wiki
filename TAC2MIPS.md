@@ -19,6 +19,6 @@ They can be intermixed, as long as proper alignment is applied.
 
 ### Size conversion
 Load a 1-byte char at address _addr_ into a 32-bit value (sign-extended) in register (no 8-bit register exists!) _reg_:
-```mips
+```asm
 lb reg, addr
 ```
