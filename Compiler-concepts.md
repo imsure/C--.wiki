@@ -14,3 +14,6 @@ the identifier used in a function to stand for the value that is passed into the
 
 _Actual parameter_: 
 the actual value that is passed into the method by a caller.
+
+## Peephole optimization
+In compiler theory, peephole optimization is a kind of optimization performed over a very small set of instructions in a segment of generated code. The set is called a "peephole" or a "window". It works by recognizing sets of instructions that can be replaced by shorter or faster sets of instructions.
