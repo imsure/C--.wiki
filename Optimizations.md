@@ -72,3 +72,36 @@ _L1:
 because the ```goto _L1``` statement is redundant.
 
 This is done by the function [delete_redundant_jump](https://github.com/imsure/C--/blob/master/FrontEnd/peephole_o1.c#L247) in [peephole_o1.c](https://github.com/imsure/C--/blob/master/FrontEnd/peephole_o1.c).
+
+### Collapsing jump chain
+
+For TACs like:
+```
+    goto L1                                                                                                                            
+    ...                                                                                                                                
+L1:                                                                                                                                    
+    goto L2                                                                                                                            
+    ...                                                                                                                                
+L2:                                                                                                                                    
+    goto L3                                                                                                                            
+    ...                                                                                                                                
+L3:                                                                                                                                    
+    _tvar0 = 5  
+```
+
+We want to optimize as:
+```
+    goto L3                                                                                                                            
+    ...                                                                                                                                
+L1:                                                                                                                                    
+    goto L2                                                                                                                            
+    ...                                                                                                                                
+L2:                                                                                                                                    
+    goto L3                                                                                                                            
+    ...                                                                                                                                
+L3:                                                                                                                                    
+    _tvar0 = 5  
+```
+To avoid unnecessary jumps and let the first jump go directly to its final destination.
+
+
