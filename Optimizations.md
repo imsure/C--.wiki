@@ -42,4 +42,16 @@ to eliminate a unnecessary jump.
 
 This is done by the function [transform_cond_jump](https://github.com/imsure/C--/blob/master/FrontEnd/peephole_o1.c#L146) in [peephole_o1.c](https://github.com/imsure/C--/blob/master/FrontEnd/peephole_o1.c).
 
+### Optimizing constant array index
 
+For array elements that are referenced by a constant index like ```A[2]``` where A is a int array, the TAC for computing its address is as follows:
+```
+_tvar0 = 2                                                                                                                             
+_tvar0 = _tvar0 * 4                                                                                                                    
+_taddr2 = A + _tvar0
+```
+But since the index is a constant, we can precompute it and get rid of the first two TACs to shrink down to just one TAC:
+```
+_taddr2 = A + 8
+```
+This is done by the function [precompute_constant_arrayindex](https://github.com/imsure/C--/blob/master/FrontEnd/peephole_o1.c#L190) in [peephole_o1.c](https://github.com/imsure/C--/blob/master/FrontEnd/peephole_o1.c).
