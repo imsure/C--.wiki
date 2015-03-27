@@ -169,9 +169,9 @@ insert_pair(dest, operand1, copytable) will insert pair (dest, operand1) into th
 
 Perform intra-block liveness analysis and dead code elimination. This is done after copy propagation is done.
 
-Key data structure is live_set which contains a set of live local variables for a basic block:
+Key data structure is [live_set](https://github.com/imsure/C--/blob/master/FrontEnd/liveness_local.c#L28) which contains a set of live local variables for a basic block:
 ```C
-22/**                                                                                                                                       
+ 22/**                                                                                                                                       
  23 * A set of live variables (only for local variables. int/char/t_Tmp_Var).                                                                
  24 */
  25typedef struct live_set {
@@ -179,4 +179,9 @@ Key data structure is live_set which contains a set of live local variables for 
  27  struct live_set *next;
  28} live_set;
 ```
-
+The overall algorithm for dead code elimination is:
+```
+for each basic block:
+    traverse its TAC sequence forward, fill its live_set with all local/tmp variables inside the basic block
+    
+```
