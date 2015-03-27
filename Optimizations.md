@@ -182,6 +182,19 @@ Key data structure is [live_set](https://github.com/imsure/C--/blob/master/Front
 The overall algorithm for dead code elimination is:
 ```
 for each basic block:
-    traverse its TAC sequence forward, fill its live_set with all local/tmp variables inside the basic block
-    
+    traverse its TAC sequence forward, fill its live_set with all local/tmp variables inside the basic block (because at the beginning, we assume that all variables are alive.)
+    traverse its TAC sequence backward, for each tac:
+        if tac is in the form of: dest = op1 + op2 or dest = op1:
+            if dest is in live_set:
+                remove dest from live_set (dest is dead at this point because it is assigned a new value)
+            else:
+                remove tac because dest is dead
+                continue
+            if operand1 is local and not in live_set:
+                insert operand1 into live_set
+            if operand2 is local and not in live_set:
+                insert operand2 into live_set
+        if tac is a in the form of: param operand1 (i.e. passing a parameter to a function):
+            if operand1 is local and not in live_set:
+                insert operand1 into live_set
 ```
