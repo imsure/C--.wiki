@@ -121,5 +121,23 @@ z = x + 3
 
 The benefit of doing copy propagation is that it can identify many unnecessary direct assignments (copy instructions) which can be further eliminated. 
 
-
+In C--, we only local copy propagation (inside each basic block).
+The key data structure is [copytable](https://github.com/imsure/C--/blob/master/FrontEnd/liveness_local.c#L44):
+```
+ 30/**                                                                                                                                       
+ 31 * A table containing copy pairs: lhs = rhs.                                                                                              
+ 32 * lhs_res could be: t_Int, t_Char, t_Tmp_Var or t_Tmp_Addr.                                                                              
+ 33 * rhs_op could be: t_Int, t_Char, t_Tmp_Var. (we do not want                                                                             
+ 34 * to propagation t_Tmp_Addr because referencing array elemnts                                                                            
+ 35 * is expensive).                                                                                                                         
+ 36 * Example:                                                                                                                               
+ 37 * x = y;                                                                                                                                 
+ 38 * _tvar0 = x;                                                                                                                            
+ 39 * *_taddr0 = _tvar0;                                                                                                                     
+ 40 */
+ 41typedef struct copytable {
+ 42  address *lhs_res, *rhs_op;
+ 43  struct copytable *next;
+ 44} copytable;
+```
 
