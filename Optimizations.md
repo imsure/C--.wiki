@@ -154,7 +154,7 @@ for each instruction I in the basic block
         if operand1 is not a constant
             operand1 = replace(operand1, copytable)
         remove_pair(dest, copytable)
-        if dest and operand1 are both local variables: (globals may have side effects)
+        if dest is local variables and operand1 is either a constant or a local variable: (globals may have side effects)
             insert_pair(dest, operand1, copytable)
     else if I is a retrieve instruction (like: retrieve operand1)
         remove_pair(operand1, copytable)
