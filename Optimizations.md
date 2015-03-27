@@ -141,3 +141,19 @@ The key data structure is [copytable](https://github.com/imsure/C--/blob/master/
  44} copytable;
 ```
 
+```C
+for each instruction _I_ in the basic block:
+    if _I_ is an arithmetic operation (like: dest = operand1 + operand2):
+        if operand1 is not a constant (must be a symbol table entry):
+            operand1 = replace(operand1, copytable)
+        if _I_ is not an unary minus operation (like: dest = -operand1):
+            if operand2 is not a constant (must be a symbol table entry):
+                operand2 = replace(operand2, copytable)
+        remove_pair(dest, copytable)
+    else if _I_ is an copy instruction (like: dest = operand1)
+        if operand1 is not a constant (must be a symbol table entry):
+            operand1 = replace(operand1, copytable)
+        remove_pair(dest, copytable)
+        if dest and operand1 are both local variables: (do not involve globals due to potential side effect)
+            insert_pair(dest, operand1, copytable)
+```
