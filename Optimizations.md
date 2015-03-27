@@ -198,3 +198,5 @@ for each basic block:
             if operand1 is local and not in live_set:
                 insert operand1 into live_set
 ```
+
+![Example of intra-block liveness analysis](https://github.com/imsure/C--/blob/master/imgs/liveness_analysis_local.png)
