@@ -104,4 +104,22 @@ L3:
 ```
 To avoid unnecessary jumps and let the first jump go directly to its final destination.
 
+## Intra-block Copy Propagation
+Perform copy propagation inside a basic block.
+Copy propagation is the process of replacing the occurrences of target of direct assignments with their values.
+
+For example, for the following code:
+```C
+y = x
+z = y + 3
+```
+copy propagation would yield:
+```
+y = x
+z = x + 3
+```
+
+The benefit of doing copy propagation is that it can identify many unnecessary direct assignments (copy instructions) which can be further eliminated. 
+
+
 
