@@ -164,3 +164,19 @@ replace(operand, copytable) will scan the copy table to see if operand appears i
 remove_pair(dest, copytable) will remove all pairs in the table containing dest as either LHS or RHS.
 
 insert_pair(dest, operand1, copytable) will insert pair (dest, operand1) into the copy table where dest is on LHS and operand1 is on RHS.
+
+##Intra-block Liveness Analysis and Dead Code Elimination
+
+Perform intra-block liveness analysis and dead code elimination. This is done after copy propagation is done.
+
+Key data structure is live_set which contains a set of live local variables for a basic block:
+```C
+22/**                                                                                                                                       
+ 23 * A set of live variables (only for local variables. int/char/t_Tmp_Var).                                                                
+ 24 */
+ 25typedef struct live_set {
+ 26  symtabnode *stptr;
+ 27  struct live_set *next;
+ 28} live_set;
+```
+
