@@ -142,18 +142,25 @@ The key data structure is [copytable](https://github.com/imsure/C--/blob/master/
 ```
 
 ```C
-for each instruction _I_ in the basic block:
-    if _I_ is an arithmetic operation (like: dest = operand1 + operand2):
-        if operand1 is not a constant (must be a symbol table entry):
+for each instruction I in the basic block
+    if I is an arithmetic operation (like: dest = operand1 + operand2)
+        if operand1 is not a constant (must be a variable)
             operand1 = replace(operand1, copytable)
-        if _I_ is not an unary minus operation (like: dest = -operand1):
-            if operand2 is not a constant (must be a symbol table entry):
+        if I is not an unary minus operation (like: dest = -operand1)
+            if operand2 is not a constant
                 operand2 = replace(operand2, copytable)
         remove_pair(dest, copytable)
-    else if _I_ is an copy instruction (like: dest = operand1)
-        if operand1 is not a constant (must be a symbol table entry):
+    else if I is a copy instruction (like: dest = operand1)
+        if operand1 is not a constant
             operand1 = replace(operand1, copytable)
         remove_pair(dest, copytable)
-        if dest and operand1 are both local variables: (do not involve globals due to potential side effect)
+        if dest and operand1 are both local variables: (globals may have side effects)
             insert_pair(dest, operand1, copytable)
+    else if I is a retrieve instruction (like: retrieve operand1)
+        remove_pair(operand1, copytable)
 ```
+replace(operand, copytable) will scan the copy table to see if operand appears in the table as a LHS result, if so, return its RHS partner. If not, return operand itself.
+
+remove_pair(dest, copytable) will remove all pairs in the table containing dest as either LHS or RHS.
+
+insert_pair(dest, operand1, copytable) will insert pair (dest, operand1) into the copy table where dest is on LHS and operand1 is on RHS.
