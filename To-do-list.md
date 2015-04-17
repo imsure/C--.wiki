@@ -8,3 +8,6 @@
 In the MIPS code generated for simple_while.c after register allocation, _tvar1 and _tvar2 are allocated with the same register $11, but they shouldn't! We need to first check if their live ranges are identified correctly, then to see if graph coloring algorithm is correct.
 
 Problem also occurred for mix_while_cond.c, mix_for_while_cond.c, hopefully it is the same as simple_while.c.
+
+## interesting test cases for cse
+test78.c
